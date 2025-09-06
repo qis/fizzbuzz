@@ -1,0 +1,21 @@
+# Toolchain
+include_guard(GLOBAL)
+if(CMAKE_BUILD_TYPE)
+  mark_as_advanced(CMAKE_BUILD_TYPE)
+endif()
+if(CMAKE_CONFIGURATION_TYPES)
+  mark_as_advanced(CMAKE_CONFIGURATION_TYPES)
+endif()
+if(CMAKE_VERBOSE_MAKEFILE)
+  mark_as_advanced(CMAKE_VERBOSE_MAKEFILE)
+endif()
+
+# Debug
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+add_compile_definitions($<$<CONFIG:Debug>:_GLIBCXX_DEBUG>)
+
+# Output
+set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib")
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib")
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+set(CMAKE_PDB_OUTPUT_DIRECTORY     "${CMAKE_BINARY_DIR}/bin")
